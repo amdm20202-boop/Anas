@@ -1,0 +1,132 @@
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #fafafa;
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-muted: #4b4b4bd0;
+  --border: #e5e5e5;
+  --cta: #171717;
+  --cta-hover: #404040;
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --bg-secondary: rgba(23,23,23,0.5);
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3c7;
+  --text-muted: #b9b9b9;
+  --border: #2a2a2a;
+  --cta: #ffffff;
+  --cta-hover: #e5e5e5e3;
+}
+
+/* ===== BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+::selection { background: rgba(23,23,23,0.15); color: var(--text-primary); }
+.dark ::selection { background: rgba(255,255,255,0.15); color: #fff; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+body {
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ===== NAVBAR ===== */
+#navbar.scrolled {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.dark #navbar.scrolled {
+  background: rgba(10,10,10,0.95);
+}
+
+/* ===== TAGS ===== */
+.tag, .tag-green, .tag-orange {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  transition: all 0.2s;
+}
+
+/* ===== PROJECT CARDS ===== */
+.project-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.project-card:hover {
+  border-color: var(--text-muted);
+  transform: translateY(-2px);
+}
+
+/* ===== EXPOSURE CARDS ===== */
+.exposure-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition: border-color 0.25s ease;
+}
+.exposure-card:hover {
+  border-color: var(--text-muted);
+}
+
+/* ===== SKILL BARS ===== */
+.skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.skill-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  background: var(--text-primary) !important;
+  transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.skill-fill.animated::after { display: none; }
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== REMOVE HERO GLOW ===== */
+#hero::before,
+#hero::after {
+  display: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .skill-item span { font-size: 0.75rem; min-width: 100px; }
+}
